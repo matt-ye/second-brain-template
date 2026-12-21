@@ -1,0 +1,48 @@
+# 自動測試：每次推送到 main、每個 PR，都把知識庫範本的格式檢查跑一遍。
+#
+# 結果在哪裡看：PR 頁下方的檢查區（綠勾＝全過，紅叉＝有一項失敗，點進去看是哪一步），
+# 或 repo 上方的 Actions 分頁。
+#
+# - 不需要任何金鑰；只讀程式碼。
+# - 測試都用假資料，不連外網。
+
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: {}       # 也可以在 Actions 頁面手動按 Run workflow
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false        # 一個環境失敗，其他環境照跑，才看得出是不是只有某個系統有問題
+      matrix:
+        # ubuntu-latest 裝不到 Python 3.9，所以 Linux 的 3.9 固定用 ubuntu-24.04
+        include:
+          - { os: ubuntu-latest,  python: '3.12' }
+          - { os: ubuntu-24.04,   python: '3.9' }
+          - { os: windows-latest, python: '3.12' }
+          - { os: windows-latest, python: '3.9' }
+    env:
+      PYTHONIOENCODING: utf-8   # Windows 主控台預設不是 UTF-8，中文輸出會變亂碼
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: 檢查程式會擋下缺欄位的卡（Windows 另外測 PowerShell 版）
+        working-directory: vault
+        run: python scripts/hook_selftest.py
+
+      - name: 範本附的示範卡全部通過格式檢查
+        working-directory: vault
+        run: python scripts/check_cards.py
