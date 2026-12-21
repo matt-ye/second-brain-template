@@ -24,7 +24,8 @@ jobs:
     strategy:
       fail-fast: false        # 一個環境失敗，其他環境照跑，才看得出是不是只有某個系統有問題
       matrix:
-        # ubuntu-latest 裝不到 Python 3.9，所以 Linux 的 3.9 固定用 ubuntu-24.04
+        # 3.9 是最低支援版本。ubuntu-latest 已換成 26.04，裝不到 3.9，
+        # 所以 Linux 的 3.9 固定用 ubuntu-24.04（沿用 ot-ai-resources 2026-11-27 的實測）。
         include:
           - { os: ubuntu-latest,  python: '3.12' }
           - { os: ubuntu-24.04,   python: '3.9' }

@@ -4,7 +4,7 @@
 為什麼要測：Windows 的 PowerShell 5.1 預設用系統碼頁讀 stdin，中文路徑變亂碼後檢查程式內部出錯，
 會「悄悄放行」（exit 0），表面上看不出來。所以這裡一定要看到 exit 2 才算通過。
 
-用法（在 starter-vault 資料夾打開終端機，兩個系統都一樣）：
+用法（在知識庫資料夾打開終端機，兩個系統都一樣）：
     Windows：  py scripts/hook_selftest.py        （或 python scripts/hook_selftest.py）
     Mac：      python3 scripts/hook_selftest.py
 Windows 會測 .ps1 與 .py 兩支檢查；Mac 只測 .py。全部通過回傳 0，否則回傳 1。

@@ -18,12 +18,24 @@
 
 AI 寫進 `cards/` 的卡片要過格式檢查：必填欄位、斷掉的連結、檔案編碼。
 
-- **Claude Code**：存檔後自動檢查，設定在 `.claude/settings.json`。Mac 要先把 `.claude/settings.mac.json` 的內容換進去。
+- **Claude Code**：存檔後自動檢查，設定在 `.claude/settings.json`（預設是 Windows 版）。Mac 與 Linux 要先把 `.claude/settings.mac.json` 的內容換進去。
 - **其他 Agent**：`AGENTS.md` 要求它寫完卡片後執行 `scripts/check_cards.py`。這是要求，不是強制，偶爾自己跑一次確認。
 
 自己檢查的方法：在這個資料夾開終端機，Windows 輸入 `python scripts/check_cards.py`，Mac 輸入 `python3 scripts/check_cards.py`。需要先安裝 Python 3。
 
 格式檢查只看欄位和連結，不知道內容對不對。內容要你自己審。
+
+## 會看到的幾個詞
+
+| 詞 | 意思 |
+|---|---|
+| MOC | 地圖頁。不放內容，只列出某個主題有哪些卡 |
+| wikilink | 用兩層中括號包住檔名的連結，例如 `[[MOC 總圖]]`，在 Obsidian 裡點了會跳到那個檔案 |
+| frontmatter | 檔案最上面、夾在兩行 `---` 中間的欄位，用來記這張卡的類型、狀態、來源 |
+| `maturity` | 卡片的成熟度。AI 寫的一律是「AI草稿」，你審過才改 |
+| `ip` | 這張卡的內容是誰的：`自有`、`他人需標註`（引用要寫出處）、`通用或公共領域`（要用自己的話重寫） |
+| 本機模型 | 跑在你自己電腦上、資料不會傳到網路上的 AI 模型 |
+| hook | 某個動作發生後自動執行的小程式。這裡指 AI 存檔後自動跑的格式檢查 |
 
 ## 這裡附了什麼
 
