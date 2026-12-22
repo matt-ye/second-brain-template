@@ -74,4 +74,4 @@ Claude 桌面版裝好、登入完成，而且看得到 **Code** 分頁。
 | **Git is required** 與 Git for Windows 下載頁 | <https://code.claude.com/docs/en/desktop> | 代理查核，未複核 |
 | Windows 安裝確認視窗的說法 | 無官方出處 | 未確認，是一般 Windows 安裝程式的常見情況 |
 
-這一站所有步驟都沒有在全新的電腦上操作過。撰寫用的電腦早就裝好了 Claude，重現不了第一次安裝的畫面。
+這一站所有步驟都沒有在全新的電腦上操作過。作者的電腦早就裝好了 Claude，重現不了第一次安裝的畫面。
